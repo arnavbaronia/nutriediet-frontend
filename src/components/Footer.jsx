@@ -47,7 +47,7 @@ const Footer = () => {
           <a href="https://m.facebook.com/@NutrieDiet/?wtsid=rdr_01wTivPPFp1y4qSvP&hr=1" target="_blank" rel="noopener noreferrer" className="social-icon">
             <FaFacebookF />
           </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+          <a href="https://www.youtube.com/@nutriedietbydietitianankit3255" target="_blank" rel="noopener noreferrer" className="social-icon">
             <FaYoutube />
           </a>
         </div>
