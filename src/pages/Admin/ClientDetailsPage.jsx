@@ -651,16 +651,19 @@ const ClientDetailsPage = () => {
 
           {/* Medical History, Allergies, Exercise, Dietitian ID, Group ID */}
           <div className="form-row">
-          <div className="form-group">
+            <div className="form-group">
               <label htmlFor="stay">Stay</label>
-              <input
-                type="text"
+              <select
                 id="stay"
                 name="stay"
-                value={client.stay}
-                className="client-input"
+                value={client.stay || ""}
                 onChange={handleChange}
-              />
+                className="client-input select-input"
+              >
+                <option value="">Select Stay</option>
+                <option value="Home">Home</option>
+                <option value="PG">PG</option>
+              </select>
             </div>
             <div className="form-group">
               <label htmlFor="dietitian_id">Dietitian</label>

@@ -458,23 +458,26 @@ const CreateProfilePage = () => {
           <div className="form-group">
             <label>
               Stay <RequiredStar />
-            </label>
-            <textarea
-              name="stay"
-              value={formData.stay}
-              onChange={handleChange}
-              className={getFieldClass(
-                "stay",
-                "client-textarea"
+              </label>
+              <select
+                name="stay"
+                value={formData.stay}
+                onChange={handleChange}
+                className={getFieldClass("stay")}
+                style={{ width: "100%" }}
+                aria-invalid={!!fieldErrors.stay}
+              >
+                <option value="">Select Stay</option>
+                <option value="Home">Home</option>
+                <option value="PG">PG</option>
+              </select>
+
+              {fieldErrors.stay && (
+                <span className="field-error">
+                  {fieldErrors.stay}
+                </span>
               )}
-              aria-invalid={!!fieldErrors.stay}
-            />
-            {fieldErrors.stay && (
-              <span className="field-error">
-                {fieldErrors.stay}
-              </span>
-            )}
-          </div>
+            </div>
 
           <div className="form-group">
             <label>

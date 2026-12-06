@@ -289,14 +289,18 @@ const ProfilePage = () => {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="stay">Stay (Home, PG, Hostel)</label>
-          <textarea
+          <label htmlFor="stay">Stay</label>
+          <select
             id="stay"
             name="stay"
-            value={profile.stay}
+            value={profile.stay || ""}
             onChange={handleChange}
-            className="profile-textarea profile-textarea-large"
-          />
+            className="profile-input"
+          >
+            <option value="">Select Stay</option>
+            <option value="Home">Home</option>
+            <option value="PG">PG</option>
+          </select>
         </div>
         <div className="form-group">
           <label htmlFor="exercise">Exercise</label>
