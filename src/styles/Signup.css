@@ -211,3 +211,19 @@ select.input-field {
 .password-toggle:active {
   transform: translateY(-50%);
 }
+
+.signup-success-container {
+  text-align: center;
+}
+
+.signup-success-message {
+  color: #2e7d32;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+}
+
+.signup-success-container p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}

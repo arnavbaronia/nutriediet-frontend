@@ -23,6 +23,8 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showVerifyPassword, setShowVerifyPassword] = useState(false);
   const [error, setError] = useState(null);
+  const [signupSuccess, setSignupSuccess] = useState(false);
+  const [signupToken, setSignupToken] = useState(null);
 
   const navigate = useNavigate();
 
@@ -61,9 +63,8 @@ const Signup = () => {
       localStorage.setItem(STORAGE_KEYS.FIRST_NAME, formData.first_name);
       localStorage.setItem(STORAGE_KEYS.LAST_NAME, formData.last_name);
 
-      navigate(`/create_profile/${formData.email}`, {
-        state: { token },
-      });
+      setSignupToken(token);
+      setSignupSuccess(true);
     } catch (err) {
       const data = err.response?.data || {};
       setError(
@@ -74,6 +75,32 @@ const Signup = () => {
 
   return (
     <div className="signup-wrapper">
+      {signupSuccess ? (
+        <div className="signup-form signup-success-container">
+          <h1>Account Created Successfully!</h1>
+
+          <p className="signup-success-message">
+            Your account has been created successfully.
+          </p>
+
+          <p>
+            You can proceed further once your account is activated by the
+            dietitian.
+          </p>
+
+          <button
+            type="button"
+            className="submit-buttonk"
+            onClick={() =>
+              navigate(`/create_profile/${formData.email}`, {
+                state: { token: signupToken },
+              })
+            }
+          >
+            Continue to Profile Creation
+          </button>
+        </div>
+      ) : (
       <form onSubmit={handleSignup} className="signup-form">
         <h1>Sign-Up</h1>
 
@@ -169,6 +196,7 @@ const Signup = () => {
           Sign Up
         </button>
       </form>
+      )}
     </div>
   );
 };
