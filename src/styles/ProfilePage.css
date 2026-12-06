@@ -345,3 +345,31 @@ body {
   font-weight: 600;
   margin-bottom: 20px;
 }
+
+.physical-details-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+  align-items: start;
+}
+
+.physical-details-row .form-group {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.physical-details-row .client-input,
+.physical-details-row select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .physical-details-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -347,8 +347,9 @@ const CreateProfilePage = () => {
               )}
             </div>
           </div>
-
-          <div className="form-row">
+          
+          <div className="form-row physical-details-row">
+            {/* Height */}
             <div className="form-group">
               <label>
                 Height (cm) <RequiredStar />
@@ -362,12 +363,11 @@ const CreateProfilePage = () => {
                 aria-invalid={!!fieldErrors.height}
               />
               {fieldErrors.height && (
-                <span className="field-error">
-                  {fieldErrors.height}
-                </span>
+                <span className="field-error">{fieldErrors.height}</span>
               )}
             </div>
 
+            {/* Starting Weight */}
             <div className="form-group">
               <label>
                 Starting Weight <RequiredStar />
@@ -381,12 +381,11 @@ const CreateProfilePage = () => {
                 aria-invalid={!!fieldErrors.starting_weight}
               />
               {fieldErrors.starting_weight && (
-                <span className="field-error">
-                  {fieldErrors.starting_weight}
-                </span>
+                <span className="field-error">{fieldErrors.starting_weight}</span>
               )}
             </div>
 
+            {/* Dietary Preference */}
             <div className="form-group">
               <label>
                 Dietary Preference <RequiredStar />
@@ -396,7 +395,6 @@ const CreateProfilePage = () => {
                 value={formData.dietary_preference}
                 onChange={handleChange}
                 className={getFieldClass("dietary_preference")}
-                style={{ width: "100%" }}
                 aria-invalid={!!fieldErrors.dietary_preference}
               >
                 <option value="">Select</option>
@@ -404,11 +402,31 @@ const CreateProfilePage = () => {
                 <option value="Non-Veg">Non-Veg</option>
                 <option value="Eggetarian">Eggetarian</option>
               </select>
-
               {fieldErrors.dietary_preference && (
                 <span className="field-error">
                   {fieldErrors.dietary_preference}
                 </span>
+              )}
+            </div>
+
+            {/* Stay */}
+            <div className="form-group">
+              <label>
+                Stay <RequiredStar />
+              </label>
+              <select
+                name="stay"
+                value={formData.stay}
+                onChange={handleChange}
+                className={getFieldClass("stay")}
+                aria-invalid={!!fieldErrors.stay}
+              >
+                <option value="">Select Stay</option>
+                <option value="Home">Home</option>
+                <option value="PG">PG</option>
+              </select>
+              {fieldErrors.stay && (
+                <span className="field-error">{fieldErrors.stay}</span>
               )}
             </div>
           </div>
@@ -454,30 +472,6 @@ const CreateProfilePage = () => {
               </span>
             )}
           </div>
-
-          <div className="form-group">
-            <label>
-              Stay <RequiredStar />
-              </label>
-              <select
-                name="stay"
-                value={formData.stay}
-                onChange={handleChange}
-                className={getFieldClass("stay")}
-                style={{ width: "100%" }}
-                aria-invalid={!!fieldErrors.stay}
-              >
-                <option value="">Select Stay</option>
-                <option value="Home">Home</option>
-                <option value="PG">PG</option>
-              </select>
-
-              {fieldErrors.stay && (
-                <span className="field-error">
-                  {fieldErrors.stay}
-                </span>
-              )}
-            </div>
 
           <div className="form-group">
             <label>
