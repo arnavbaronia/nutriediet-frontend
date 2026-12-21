@@ -58,6 +58,8 @@ const ClientDetailsPage = () => {
   const [selectedWeekNumber, setSelectedWeekNumber] = useState("");
   const [availableWeeks, setAvailableWeeks] = useState([]);
   const [weightUpdateTrigger, setWeightUpdateTrigger] = useState(0);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   // const [dietHistory, setDietHistory] = useState([]);
 
   const navigate = useNavigate();
@@ -304,6 +306,34 @@ const ClientDetailsPage = () => {
     } catch (error) {
       logger.error('Error activating/deactivating client', error);
       setError('Error activating/deactivating client. Please try again later.');
+    }
+  };
+
+  const handleDeleteClient = async () => {
+    const token = localStorage.getItem('token');
+    setDeleting(true);
+    try {
+      const response = await api.post(
+        `/admin/client/${client_id}/delete`,
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (response.data.success) {
+        setShowDeleteModal(false);
+        navigate('/admin/clients');
+      } else {
+        setError(response.data.error || 'Failed to delete the client.');
+        setShowDeleteModal(false);
+      }
+    } catch (error) {
+      logger.error('Error deleting client', error);
+      setError(
+        error.response?.data?.error ||
+          'Error deleting client. Please try again later.'
+      );
+      setShowDeleteModal(false);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -853,8 +883,47 @@ const ClientDetailsPage = () => {
           <button type="button" onClick={handleActivateDeactivate} className="toggle-button">
             {isActive ? 'Deactivate' : 'Activate'} Account
           </button>
+
+          <button
+            type="button"
+            onClick={() => setShowDeleteModal(true)}
+            className="delete-account-button"
+          >
+            Delete Account
+          </button>
         </form>
       </div>
+
+      {showDeleteModal && (
+        <div className="modal-overlay">
+          <div className="delete-modal">
+            <h3>Delete Client Account</h3>
+            <p>
+              Are you sure you want to delete <strong>{client.name || client.email}</strong>?
+              They will be removed from both active and inactive client lists. If they sign up
+              again later, they will start with a new account and no previous diet history.
+            </p>
+            <div className="modal-buttons">
+              <button
+                type="button"
+                className="modal-button modal-cancel"
+                onClick={() => setShowDeleteModal(false)}
+                disabled={deleting}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="modal-button modal-confirm"
+                onClick={handleDeleteClient}
+                disabled={deleting}
+              >
+                {deleting ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

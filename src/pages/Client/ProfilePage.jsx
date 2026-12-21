@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import api from '../../api/axiosInstance';
 import { getToken } from "../../auth/token";
 import { useNavigate } from "react-router-dom";
@@ -43,7 +42,7 @@ const ProfilePage = () => {
       return;
     }
 
-    axios
+    api
       .get(`/clients/${clientId}/my_profile`, {
         headers: { Authorization: `Bearer ${token}` },
         withCredentials: true,
