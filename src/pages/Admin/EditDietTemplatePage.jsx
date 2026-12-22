@@ -63,7 +63,10 @@ const EditDietTemplatePage = () => {
       setSuccess("Diet template updated successfully!");
       setTimeout(() => setSuccess(""), 3000);
     } catch (error) {
-      setError("Failed to update diet template. Please try again.");
+      setError(
+        error.response?.data?.error ||
+          "Failed to update diet template. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
