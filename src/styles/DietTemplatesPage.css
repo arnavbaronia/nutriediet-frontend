@@ -349,3 +349,109 @@
 .modal-confirm:hover {
   background-color: #b71c1c;
 }
+/* Reorder mode */
+.btn-reorder,
+.btn-save-order,
+.btn-cancel-order {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-reorder {
+  background: #5E35B1;
+}
+
+.btn-reorder:hover:not(:disabled) {
+  background: #4527A0;
+}
+
+.btn-save-order {
+  background: #388E3C;
+}
+
+.btn-save-order:hover:not(:disabled) {
+  background: #2E7D32;
+}
+
+.btn-cancel-order {
+  background: #757575;
+}
+
+.btn-cancel-order:hover:not(:disabled) {
+  background: #616161;
+}
+
+.btn-reorder:disabled,
+.btn-save-order:disabled,
+.btn-cancel-order:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reorder-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: grab;
+  user-select: none;
+}
+
+.reorder-item:hover {
+  background-color: #f5f5f5;
+}
+
+.reorder-item.dragging {
+  opacity: 0.5;
+}
+
+.reorder-item.drag-over {
+  border-top: 2px solid #388E3C;
+}
+
+.drag-handle {
+  color: #999;
+  flex-shrink: 0;
+}
+
+.reorder-name {
+  flex: 1;
+}
+
+.reorder-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.reorder-arrows button {
+  background: #f1f1f1;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 6px;
+  color: #333;
+  cursor: pointer;
+}
+
+.reorder-arrows button:hover:not(:disabled) {
+  background: #e0e0e0;
+}
+
+.reorder-arrows button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reorder-error {
+  color: #d32f2f;
+  font-weight: 600;
+  margin: 0;
+}

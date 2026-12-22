@@ -9,7 +9,6 @@ import DietHistoryTable from "./DietHistoryTable";
 import "../../styles/CreateDietPage.css";
 import "../../styles/DietRichText.css";
 import logger from '../../utils/logger';
-import { sortDietTemplatesByName } from '../../utils/constants';
 import { quillModules, quillFormats } from '../../utils/quillConfig';
 
 const CreateDietPage = ({ weightUpdateTrigger = 0, onDietSent }) => {
@@ -36,7 +35,7 @@ const CreateDietPage = ({ weightUpdateTrigger = 0, onDietSent }) => {
     try {
       const token = localStorage.getItem("token");
       const response = await api.get("/admin/diet_templates");
-      setDietTemplates(sortDietTemplatesByName(response.data.list));
+      setDietTemplates(response.data.list || []);
     } catch (err) {
       setError(formatError(err, "Failed to load diet templates."));
     }

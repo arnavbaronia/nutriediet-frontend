@@ -7,7 +7,6 @@ import "../../styles/DietRichText.css";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import logger from '../../utils/logger';
-import { sortDietTemplatesByName } from '../../utils/constants';
 import { quillModules, quillFormats } from '../../utils/quillConfig';
 
 const CommonDietPage = () => {
@@ -46,7 +45,7 @@ const CommonDietPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await api.get("/admin/diet_templates");
-      setDietTemplates(sortDietTemplatesByName(response.data.list));
+      setDietTemplates(response.data.list || []);
     } catch (err) {
       setError("Failed to load diet templates.");
     }
