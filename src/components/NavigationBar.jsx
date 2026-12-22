@@ -5,6 +5,7 @@ import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import PersonRoundedIcon from "@mui/icons-material/PersonRounded";
 // import MonitorWeightOutlinedIcon from "@mui/icons-material/MonitorWeightOutlined";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import MenuIcon from "@mui/icons-material/Menu";
 import "../styles/NavigationBar.css";
@@ -63,6 +64,14 @@ const NavigationBar = () => {
           >
             <MenuBookIcon className="nav-icon" />
             <span>Recipes</span>
+          </Link>
+          <Link
+            to={`/clients/${client_id}/favorite_recipes`}
+            className={`nav-link ${isActive(`/clients/${client_id}/favorite_recipes`)}`}
+            onClick={handleLinkClick}
+          >
+            <FavoriteBorderIcon className="nav-icon" />
+            <span>Favourites</span>
           </Link>
           <Link
             to={`/clients/${client_id}/exercise`}

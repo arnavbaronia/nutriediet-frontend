@@ -40,6 +40,8 @@ export const API_ENDPOINTS = {
   CLIENT_DIET: (clientId) => `/clients/${clientId}/diet`,
   CLIENT_EXERCISE: (clientId) => `/clients/${clientId}/exercise`,
   CLIENT_RECIPES: (clientId) => `/clients/${clientId}/recipes`,
+  CLIENT_FAVORITE_RECIPES: (clientId) => `/clients/${clientId}/recipes/favorites`,
+  CLIENT_TOGGLE_FAVORITE_RECIPE: (clientId) => `/clients/${clientId}/recipes/favorite`,
   CLIENT_MOTIVATION: (clientId) => `/clients/${clientId}/motivation`,
   CLIENT_WEIGHT: (clientId) => `/clients/${clientId}/weight_update`,
   

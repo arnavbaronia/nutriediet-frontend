@@ -1,12 +1,19 @@
 import React from 'react';
+import { FaHeart, FaRegHeart } from 'react-icons/fa';
 import { getFullImageUrl } from '../utils/constants';
 import '../styles/RecipeCard.css';
 
 /**
  * Rustic split recipe card for list and detail views.
- * @param {{ recipe: import('../types/recipe').Recipe }} props
+ * The favourite button only renders when onToggleFavorite is provided.
+ * @param {{
+ *   recipe: import('../types/recipe').Recipe,
+ *   isFavorite?: boolean,
+ *   onToggleFavorite?: () => void,
+ *   favoriteDisabled?: boolean,
+ * }} props
  */
-export default function RecipeCard({ recipe }) {
+export default function RecipeCard({ recipe, isFavorite = false, onToggleFavorite, favoriteDisabled = false }) {
   const {
     title,
     subtitle,
@@ -29,6 +36,19 @@ export default function RecipeCard({ recipe }) {
           <img src={fullImageUrl} alt={title} />
         ) : (
           <div className="recipe-card__hero-placeholder">{title}</div>
+        )}
+        {onToggleFavorite && (
+          <button
+            type="button"
+            className={`recipe-card__favorite ${isFavorite ? 'recipe-card__favorite--active' : ''}`}
+            onClick={onToggleFavorite}
+            disabled={favoriteDisabled}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? `Remove ${title} from favourites` : `Add ${title} to favourites`}
+            title={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
+          >
+            {isFavorite ? <FaHeart /> : <FaRegHeart />}
+          </button>
         )}
       </div>
 

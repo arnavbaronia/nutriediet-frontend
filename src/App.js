@@ -12,6 +12,7 @@ import CreateProfilePage from './pages/Client/CreateProfilePage';
 import AccountActivationPage from './pages/Client/AccountActivationPage';
 import WeightUpdatePage from './pages/Client/WeightUpdatePage';
 import ClientRecipesPage from './pages/Client/ClientRecipesPage';
+import FavoriteRecipesPage from './pages/Client/FavoriteRecipesPage';
 import ClientsPage from './pages/Admin/ClientsPage';
 import CommonDietPage from './pages/Admin/CommonDietPage';
 import ClientDetailsPage from './pages/Admin/ClientDetailsPage';
@@ -109,6 +110,11 @@ function AppContent() {
           <Route path="/clients/:client_id/recipes" element={
             <ProtectedRoute>
               <ClientRecipesPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/clients/:client_id/favorite_recipes" element={
+            <ProtectedRoute>
+              <FavoriteRecipesPage />
             </ProtectedRoute>
           } />
 

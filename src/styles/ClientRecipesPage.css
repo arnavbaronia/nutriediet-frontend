@@ -250,3 +250,25 @@ body {
     padding: 12px;
   }
 }
+.favorite-title-icon {
+  color: #d32f2f;
+}
+
+.favorites-empty {
+  margin: 30px auto;
+  max-width: 420px;
+  padding: 20px;
+  background-color: #f8f8f8;
+  border-radius: 12px;
+  color: #555;
+  font-size: 1rem;
+}
+
+.favorites-empty p {
+  margin: 6px 0;
+}
+
+.favorites-empty a {
+  color: #388E3C;
+  font-weight: 600;
+}
